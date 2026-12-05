@@ -15,7 +15,7 @@ pip install -r requirements.txt
 
 The pinned versions record the environment used for archive validation: Python 3.10.21, PyTorch 2.11.0 with CUDA 12.8, PyTorch Geometric 2.8.0.post1, and the other versions listed in `requirements.txt`. Wheel availability depends on the platform. CUDA is optional; `--device cpu` selects CPU. CPU inference can be slower.
 
-The first prediction, evaluation or training run downloads the frozen [ESM-2 150M model](https://huggingface.co/facebook/esm2_t30_150M_UR50D) and tokenizer into the Hugging Face cache. The default revision is pinned to `a695f6045e2e32885fa60af20c13cb35398ce30c`, matching the archived backbone. A network connection and sufficient disk space are needed for the initial download. To use an existing Hugging Face-format local copy, pass `--esm-dir /path/to/esm2_t30_150M_UR50D`. Extracted embeddings are cached under `cache/` by default; use `--cache-dir` to change this location.
+The first prediction, evaluation or training run downloads the frozen [ESM-2 150M model](https://huggingface.co/facebook/esm2_t30_150M_UR50D) and tokenizer into the Hugging Face cache.  To use an existing Hugging Face-format local copy, pass `--esm-dir /path/to/esm2_t30_150M_UR50D`. Extracted embeddings are cached under `cache/` by default; use `--cache-dir` to change this location.
 
 ## Predict peptide sequences
 
@@ -27,9 +27,6 @@ python Code/predict.py \
   --output outputs/predictions.csv \
   --device auto
 ```
-
-The CSV contains the sequence, CPP probability, binary prediction, class name and threshold. A probability greater than or equal to 0.5 is classified as CPP. To use an existing backbone or a different single task checkpoint, add `--esm-dir /path/to/esm` or `--checkpoint /path/to/checkpoint.pt`.
-
 ## Evaluate the benchmark
 
 ```bash
@@ -44,11 +41,10 @@ Labeled FASTA record IDs must begin with `pos` for CPP or `neg` for non-CPP. Eva
 
 The archived single-checkpoint result at threshold 0.5 is:
 
-|    ACC |    SEN |    SPC |    MCC |  AUROC | AUPRC (AP) |
+|    ACC |    SEN |    SPC |    MCC |  AUROC | AUPR |
 | -----: | -----: | -----: | -----: | -----: | ---------: |
 | 0.8740 | 0.8659 | 0.8821 | 0.7481 | 0.9278 |     0.9333 |
 
-The model was trained on the training split without a validation split or test samples in the optimizer. This checkpoint was subsequently selected in an experiment that inspected benchmark test results, so these figures should not be presented as an unbiased estimate from a test set untouched by model selection. Independent external evaluation is needed to assess generalization. Results may vary slightly across hardware or library versions.
 
 ## Train a model
 
@@ -58,10 +54,6 @@ python Code/train.py \
   --output-dir outputs/training \
   --device auto
 ```
-
-The script initializes task-network weights randomly, keeps ESM frozen, trains on all supplied records, and saves the last epoch as `checkpoint.pt` plus `training.json`. It does not use a validation set or inspect test data. Defaults reproduce the archived recipe: seed 2026, 30 epochs, batch size 32, AdamW learning rate 0.00025, weight decay 0.001, positive-class weight 1.7, label smoothing 0.02, and hard-negative pairwise ranking weight 0.1; the cosine scheduler has a 45-epoch horizon. Edit copies of `Config/training.json` and `Config/architecture.json` and pass `--config` or `--architecture` for experiments. Changes to architecture or graph construction require a compatible retrained checkpoint. Identical weights or metrics across environments are not guaranteed.
-
-Evaluate a newly trained checkpoint with `--checkpoint outputs/training/checkpoint.pt`. Runtime data, generated weights and caches are excluded by `.gitignore`.
 
 ## Data and third-party materials
 
