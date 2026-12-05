@@ -1,0 +1,55 @@
+{
+  "mode": "local_attention",
+  "esm_dim": 640,
+  "graph_dims": [
+    19,
+    13,
+    8
+  ],
+  "width": 192,
+  "heads": 1,
+  "radius": 2,
+  "dropout": 0.15,
+  "pooling": "mean_max",
+  "residue_stats": {
+    "mean": [
+      136.90205078125,
+      0.85,
+      0.15,
+      -0.4900000229477882,
+      -0.2674949957057834,
+      5.828865003585816,
+      -0.4700150011107326,
+      9.35
+    ],
+    "std": [
+      30.082728372742928,
+      0.3570714214271425,
+      0.3570714214271425,
+      2.9113398807246833,
+      0.4557607809934078,
+      1.238756038295544,
+      0.7948106609317778,
+      2.3510635891017495
+    ]
+  },
+  "graph_stacks": 2,
+  "graph_layers": 2,
+  "graph_residual": true,
+  "fusion_gate": true,
+  "raw_esm_skip": true,
+  "graph_type": "gine",
+  "atom_pooling": "mean",
+  "graph_heads": 4,
+  "graph_readout": true,
+  "residue_edge_dim": 8,
+  "atom_width": 16,
+  "graph_esm_width": 32,
+  "adaptive_fusion_gate": false,
+  "bidirectional_cross_attention": false,
+  "bidirectional_merge": "project",
+  "cross_share_projections": false,
+  "cross_pre_norm": false,
+  "attention_dropout": 0.0,
+  "qk_normalization": false
+}

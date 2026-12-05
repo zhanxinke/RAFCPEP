@@ -1,0 +1,10 @@
+# Versions used in the archived validation environment (Python 3.10).
+# Install the PyTorch wheel appropriate for your platform first.
+torch==2.11.0
+torch-geometric==2.8.0.post1
+transformers==4.38.2
+huggingface-hub==0.36.2
+rdkit==2026.3.6
+biopython==1.88
+numpy==2.2.6
+scikit-learn==1.6.1
